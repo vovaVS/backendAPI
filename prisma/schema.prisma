@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model users {
+  id       Int       @id @default(autoincrement())
+  login    String?   @db.Text
+  email    String    @db.Text
+  password String    @db.Text
+  boards   board[]
+  projects project[]
+  tasks    task[]
+}
+
+model board {
+  id_user  users  @relation(fields: [id_board], references: [id])
+  id_board Int    @id @default(autoincrement())
+  title    String
+  date     String @db.Text
+}
+
+model project {
+  id_user     users   @relation(fields: [id_project], references: [id])
+  id_project  Int     @id @default(autoincrement())
+  title       String
+  description String? @db.LongText
+  date        String  @db.Text
+}
+
+model task {
+  id_user users   @relation(fields: [id_task], references: [id])
+  id_task Int     @id @default(autoincrement())
+  title   String
+  content String? @db.LongText
+  date    String  @db.Text
+}

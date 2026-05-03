@@ -1,0 +1,11 @@
+import express from 'express';
+import cors from 'cors';
+import env from 'dotenv';
+import { useroutes } from "./routes/userroutes";
+env.config();
+export const app = express();
+app.use(express.json());
+app.use('/', useroutes);
+app.use(cors());
+app.use(express.urlencoded({ extended: true }));
+app.listen(3000, () => { console.log(`Server starting, port:${process.env.PORT_SERVER}`); });
